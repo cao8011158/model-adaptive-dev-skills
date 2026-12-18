@@ -1,0 +1,29 @@
+---
+name: codebase-design
+description: Evaluate module responsibilities, interfaces, dependencies, and testability when designing or changing how callers use a capability.
+---
+
+# Codebase Design
+
+A useful interface lets a caller express an intent while the responsible module enforces the rules it owns. Keep the project's terminology and established ownership of facts, decisions, and effects.
+
+## Glossary
+
+- **Module** — a function, class, package, or set of collaborating parts that provides a capability.
+- **Interface** — everything a caller must know for correct use, including inputs, invariants, ordering, errors, side effects, and relevant cost. Different callers may need different views of a module.
+- **Depth** — how much useful behavior callers get for what they must learn. A shallow interface exposes much of its implementation's complexity. A deep one gives callers **leverage** and can improve **locality** by concentrating changes, fixes, and verification.
+- **Seam** — a point where an implementation can vary without changing its callers. An **adapter** supplies a concrete implementation there.
+
+## Judging a design
+
+**Caller burden.** A two-argument transfer still exposes a complex protocol if callers must check capacity, update indexes, and recover from partial failure. Which obligations could the existing owner handle once? Which decisions need to remain explicit for the caller?
+
+**Deletion test.** Imagine removing a layer. Would its complexity disappear, spread across callers, or leave a guarantee without an owner? A small wrapper that enforces access can be valuable even with one implementation.
+
+**Observable behavior.** Can a real caller use the same interface to exercise success and failure and tell what changed? Pure computations can return values. For state changes, make ownership, effects, and failure guarantees clear. Test needs follow distinct behaviors and risks, including those hidden behind a single method.
+
+## Related decisions
+
+- [Dependencies and testing](DEEPENING.md) when moving responsibilities or isolating a dependency.
+- [Alternative interfaces](DESIGN-IT-TWICE.md) when different designs would materially change usage, ownership, or maintenance.
+- Consult `prefer-proven-tools`, if installed, when a proposal would duplicate or replace a tool's capability.

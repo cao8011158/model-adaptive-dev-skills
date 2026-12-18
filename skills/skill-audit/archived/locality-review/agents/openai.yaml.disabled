@@ -1,0 +1,10 @@
+interface:
+  display_name: Review locality and repeated work
+  short_description: Check for global scans, repeated work, and index or cache issues
+  default_prompt: Use $locality-review to check whether local requests repeatedly scan all data, prepare the same inputs, or repeat lookups. Verify how actual consumers use indexes and caches and whether optimizations preserve correctness.
+policy:
+  products:
+  - chatgpt
+  - codex
+  - atlas
+  allow_implicit_invocation: false

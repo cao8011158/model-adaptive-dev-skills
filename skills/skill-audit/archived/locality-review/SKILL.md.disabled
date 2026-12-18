@@ -1,0 +1,17 @@
+---
+name: locality-review
+description: Check whether local queries, validation, parsing, indexes, and caches stay within the relevant scope. Measure actual work through real entry points to verify locality.
+---
+
+# Review locality and repeated work
+
+- Trace real public entry points to every affected consumer. Distinguish the full data set, the actual dependencies, and the final output. Check what the code scans, reads, parses, copies, and recomputes. Accepting one ID, returning a small result, or achieving a high cache hit rate cannot establish locality on its own.
+- Indexes locate relevant records, caches reuse results, and a Snapshot fixes a consistent view. Identify actual costs and existing owners first. Choose the smallest change that covers the relevant dependencies. Allow initialization, recovery, full output, and genuinely large dependency closures to process the data they need.
+- Preserve authorization, ordering, isolation, candidate and unknown states, invariants, and failure semantics. Before narrowing validation, verify that every protected condition remains covered. Count write maintenance, invalidation, and rebuilding costs too.
+- Hold the target and its dependencies fixed, add unrelated data, and measure internal work and output separately. Verify business results and both cold and warm paths. For targeted database queries, check actual execution plans and read counts. Mark any item missing required evidence as unverified.
+
+Read the project's rules and existing specialist guidance first. For read-only analysis, gather evidence specific to the question. For code changes, verify the project's requirements and development acceptance criteria.
+
+- Use [Trace actual costs and choose a fix](references/runtime-paths.md) to map call chains and check cold, warm, and invalidation paths.
+- Use [Required review evidence](references/review-evidence.md) for design validation, development delivery, and independent verification. Follow the [measurement protocol](references/measurement.md) when measurements are required.
+- Consult [Maintain validity](references/validity.md) for caches, indexes, versions, and derived data. See [Patterns and counterexamples](references/patterns.md) and [Sources](references/provenance.md) as needed.

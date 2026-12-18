@@ -1,0 +1,25 @@
+---
+name: improve-codebase-architecture
+description: Identify where existing code makes changes or verification costly and judge which architectural improvements are worth pursuing.
+---
+
+# Improve Codebase Architecture
+
+A useful finding connects a concrete change, failure, or testing gap to the structure that makes it expensive. Anchor it in the user's scope, the project's decisions, and evidence from actual callers. Reuse facts already established in the discussion.
+
+## Signs of architectural friction
+
+- One rule has to change in several places, or a caller bypasses the existing owner of that rule.
+- Callers repeat an ordering constraint, validation, or recovery sequence that belongs with the operation.
+- Understanding one behavior requires following several layers that mostly forward arguments or expose each other's internals.
+- Tests cover individual helpers but miss failures in the way the public operation combines them.
+
+Repeated fixes and files that often change together can point to a problem. Recent activity alone is weak evidence. A thin layer can still earn its place by enforcing authorization or isolating a dependency.
+
+## Is a change worthwhile?
+
+Tie each finding to the affected modules and a real call path or test. Distinguish observed failures from risks inferred from source. Explain the cost today, the smallest change that could address it, what existing behavior must survive, and what migration or verification would cost. If the evidence favors keeping the current design, say why. Flag conflicts with recorded decisions and explain what evidence warrants reopening them.
+
+For example, if three callers handle a failed transfer differently, a shared operation might prevent partial updates. If they already use one operation and only a failure test is missing, the gap may be in coverage alone.
+
+Use the companion `codebase-design` skill when the decision turns on what an interface should hide or who owns a dependency. [HTML report guidance](HTML-REPORT.md) applies only when the requested deliverable is a visual HTML report.
